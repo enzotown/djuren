@@ -1,0 +1,15 @@
+{
+  "name": "Mata djuren — vem äter vad i gläntan?",
+  "short_name": "Mata djuren",
+  "description": "Dra maten till det hungriga djuret. Sex djur, svensk röst, ingen tidspress. Spel för barn 4–7 år.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#fdf4e6",
+  "theme_color": "#fdf4e6",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

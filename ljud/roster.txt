@@ -1,0 +1,29 @@
+Haren är hungrig. Vad äter haren?
+Ekorren är hungrig. Vad äter ekorren?
+Igelkotten är hungrig. Vad äter igelkotten?
+Fågeln är hungrig. Vad äter fågeln?
+Räven är hungrig. Vad äter räven?
+Björnen är hungrig. Vad äter björnen?
+Haren vill ha mat.
+Ekorren vill ha mat.
+Igelkotten vill ha mat.
+Fågeln vill ha mat.
+Räven vill ha mat.
+Björnen vill ha mat.
+Haren äter morot!
+Ekorren äter nöt!
+Igelkotten äter äpple!
+Fågeln äter mask!
+Räven äter fisk!
+Björnen äter honung!
+Vad äter haren?
+Vad äter ekorren?
+Vad äter igelkotten?
+Vad äter fågeln?
+Vad äter räven?
+Vad äter björnen?
+Nja, prova en annan!
+Bra jobbat! Alla djuren är mätta.
+Mums!
+# tillagda när talsyntesen togs bort
+Prova en annan!
