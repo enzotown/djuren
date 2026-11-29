@@ -205,7 +205,8 @@ function drawSky() {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, COL.sky1); g.addColorStop(1, COL.sky2);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const sx = W * 0.12, sy = H * 0.09, sr = Math.min(W, H) * 0.06;
+  /* solen hålls utanför Kottens 80×80-ruta uppe till vänster */
+  const sx = Math.max(W * 0.12, 88 + Math.min(W, H) * 0.06), sy = H * 0.09, sr = Math.min(W, H) * 0.06;
   ctx.save(); ctx.globalAlpha = 0.45;
   el(sx, sy, sr * 1.5, sr * 1.5, '#fbe6b4');
   ctx.restore();
@@ -549,7 +550,7 @@ function drawMat(id, x, y, s) {
 /* ---------------- skärmdelar ---------------- */
 function drawStars() {
   const n = ANTAL, r = L.starR, gap = r * 2.4;
-  const x0 = 14 + r;
+  const x0 = 76 + r;            // stjärnraden börjar utanför Kottens hörn
   const y = Math.max(r + 6, L.titleY * 0.5);
   for (let i = 0; i < n; i++) {
     const x = x0 + i * gap;
@@ -678,7 +679,11 @@ function drawIntro() {
   const ids = ['hare', 'ekorre', 'fagel'];
   const xs = [W * 0.28, W * 0.52, W * 0.76];
   for (let i = 0; i < 3; i++) drawDjur(ids[i], xs[i], fy, w, { happy: false }, G.t + i * 0.4);
-  text('Vem äter vad? Dra maten till det hungriga djuret.', W / 2, L.qY, L.qFs, COL.dim, 'center', false);
+  /* raden är bred på smala skärmar – lägg den under solen och Kottens 80×80-ruta */
+  const qs = 'Vem äter vad? Dra maten till det hungriga djuret.';
+  const qy = mw(qs, L.qFs, false) > W - 176
+    ? Math.max(L.qY, H * 0.09 + Math.min(W, H) * 0.06 + L.qFs * 0.9) : L.qY;
+  text(qs, W / 2, qy, L.qFs, COL.dim, 'center', false);
   const r = clamp(Math.min(W * 0.13, H * 0.095), 42, 92);
   const by = H * 0.875;
   drawVidare(W / 2, by, r, 'play', '#7bcbb6', '#4fae94');
