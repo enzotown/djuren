@@ -8,6 +8,11 @@
    Figuren är Kotten (kotten.js). Allt ritas i canvas, inget CDN, ingen text att läsa. */
 'use strict';
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -815,6 +820,7 @@ function startSpel() {
 }
 
 function startRunda() {
+  skolStart();
   G.phase = 'leta'; G.vald = null; G.drag = null; G.feed = null;
   G.fel = 0; G.wrongId = null; G.wrongT = 0; G.bubble = null; G.until = 0;
   speak(djurNu().namn + ' är hungrig. ' + fraga(), true);
@@ -840,6 +846,7 @@ function mata(id) {
     G.feed = { id: id, x0: c.x, y0: c.y, x: c.x, y: c.y, p: 0 };
     G.phase = 'flyger';
     G.stjarnor = Math.min(ANTAL, G.stjarnor + 1);
+    skolKlar(100);
     G.pop = 0;
     SND.ratt();
     speak(d.namn + ' äter ' + MAT[d.mat].namn.toLowerCase() + '!', true);
