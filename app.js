@@ -690,7 +690,7 @@ function drawIntro() {
     ? Math.max(L.qY, H * 0.09 + Math.min(W, H) * 0.06 + L.qFs * 0.9) : L.qY;
   text(qs, W / 2, qy, L.qFs, COL.dim, 'center', false);
   const r = clamp(Math.min(W * 0.13, H * 0.095), 42, 92);
-  const by = H * 0.875;
+  const by = Math.min(H * 0.875, H - r - 84);   /* "SPELA" under knappen ska synas och gå fri från röstkrediten */
   drawVidare(W / 2, by, r, 'play', '#7bcbb6', '#4fae94');
   text('SPELA', W / 2, by + r + 24, clamp(r * 0.30, 13, 20), COL.ink);
   G.hits.push({ id: 'start', kind: 'knapp', x: W / 2, y: by, r: r * 1.12 });
@@ -779,7 +779,7 @@ function drawKlar() {
     }
     G.hits.push({ id: 'fri:' + ids[i], kind: 'fri', x: px, y: py - fw * 0.55, r: Math.min(fw * 0.78, gapX * 0.46) });
   }
-  const br = clamp(Math.min(W * 0.10, H * 0.070), 32, 60), by = H * 0.905;
+  const br = clamp(Math.min(W * 0.10, H * 0.070), 32, 60), by = Math.min(H * 0.905, H - br - 76);
   drawVidare(W / 2, by, br, 'again', '#7bcbb6', '#4fae94');
   text('SPELA IGEN', W / 2, by + br + 18, clamp(br * 0.27, 11, 17), COL.ink);
   G.hits.push({ id: 'start', kind: 'knapp', x: W / 2, y: by, r: br * 1.15 });
